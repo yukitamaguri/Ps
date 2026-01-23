@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="id">
+	
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil Sekolah</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg-dark:#050011;
+  --neon-purple:#a86eff;
+  --neon-blue:#45d1ff;
+  --text:#eae6ff;
+  --muted:rgba(234,230,255,.7);
+}
+
+/* ================= GLOBAL ================= */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Poppins,sans-serif;
+  background:radial-gradient(circle at top left,#090014,#050011,#0b0020);
+  color:var(--text);
+ 
+  overflow-x:hidden;
+}
+
+/* ================= FLOATING GLOW ================= */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 30%,rgba(168,110,255,.12),transparent 40%),
+    radial-gradient(circle at 80% 70%,rgba(69,209,255,.12),transparent 40%);
+  animation:floatBG 18s linear infinite;
+  z-index:-1;
+}
+@keyframes floatBG{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-40px)}
+  100%{transform:translateY(0)}
+}
+
+/* ================= SECTION ================= */
+section{
+  min-height:100vh;
+  padding:100px 20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.section-inner{
+  max-width:1000px;
+  width:100%;
+  text-align:center;
+  opacity:0;
+  transform:translateY(80px) scale(.97);
+  transition:opacity 1.2s cubic-bezier(.23,1,.32,1), transform 1.2s cubic-bezier(.23,1,.32,1);
+  will-change:opacity,transform;
+}
+.section-inner.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+/* ================= TITLE ================= */
+.section-title{
+  font-size:28px;
+  color:var(--neon-purple);
+  margin-bottom:22px;
+  position:relative;
+  display:inline-block;
+  text-shadow:0 0 14px rgba(168,110,255,.7);
+}
+.section-title::before,
+.section-title::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  height:3px;
+  border-radius:6px;
+  background:linear-gradient(90deg,var(--neon-purple),var(--neon-blue));
+}
+.section-title::before{bottom:-8px;width:120px}
+.section-title::after{bottom:-14px;width:200px;opacity:.3;filter:blur(6px)}
+
+
+section{
+  scroll-margin-top: 90px;
+}
+
+/* ================= HERO ================= */
+.hero img{
+  width:120px;
+  margin-bottom:15px;
+  filter:drop-shadow(0 0 12px rgba(168,110,255,.9));
+  animation:floatLogo 4s ease-in-out infinite;
+}
+@keyframes floatLogo{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+.hero h1{font-size:26px;color:var(--neon-blue)}
+.hero p{color:var(--muted);margin-top:8px}
+
+/* ================= GRID CARD (UI untuk Jurusan & Prestasi) ================= */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;
+  margin-top:32px;
+}
+.project-card{
+  background:rgba(255,255,255,.03);
+  border-radius:16px;
+  border:1px solid rgba(168,110,255,.15);
+  overflow:hidden;
+  cursor:pointer;
+  transition:all .35s ease;
+}
+.project-card:hover{
+  transform:translateY(-8px) scale(1.03);
+  box-shadow:0 0 28px rgba(168,110,255,.35);
+}
+.project-media img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+.project-info{
+  padding:16px;
+  text-align:center;
+}
+.project-info h3{
+  font-size:16px;
+  margin-bottom:6px;
+}
+.project-info p{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* ================= POPUP ================= */
+.popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.95);
+  backdrop-filter:blur(8px);
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.popup.show{
+  display:flex;
+  opacity:1;
+}
+.popup-content{
+  position:relative;
+  max-width:90%;
+  background:rgba(255,255,255,0.05);
+  border-radius:12px;
+  padding:20px;
+  border:1px solid rgba(155,77,255,0.2);
+  box-shadow:0 0 24px rgba(155,77,255,0.3);
+  color:var(--text);
+  text-align:center;
+}
+.popup-content img{
+  max-width:100%;
+  max-height:70vh;
+  object-fit:contain;
+  border-radius:10px;
+  margin-bottom:12px;
+}
+.close-btn{
+  position:absolute;
+  top:8px;
+  right:12px;
+  font-size:26px;
+  color:var(--neon-purple);
+  cursor:pointer;
+}
+
+/* ================= CONTACT ================= */
+.contact p{
+  margin:6px 0;
+  color:var(--muted);
+}
+
+/* ================= FOOTER ================= */
+footer{
+  padding:26px;
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* === BUTTON PRESTASI LAINNYA === */
+.prestasi-more{
+  margin-top:30px;
+  text-align:center;
+}
+
+.prestasi-btn{
+  padding:12px 26px;
+  border-radius:12px;
+  border:none;
+  background:linear-gradient(90deg,var(--neon-purple),var(--neon-blue));
+  color:#fff;
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 0 18px rgba(168,110,255,.4);
+  transition:all .35s ease;
+}
+
+.prestasi-btn:hover{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 0 30px rgba(168,110,255,.6);
+}
+
+/* === FADE PAGE ANIMATION === */
+body{
+  opacity:0;
+  transition:opacity .6s ease-in-out;
+}
+
+body.fade-in{
+  opacity:1;
+}
+
+body.fade-out{
+  opacity:0;
+}
+
+/* ===== FLOATING HAMBURGER MENU ===== */
+.floating-hamburger{
+  position:fixed;
+  top:20px;
+  right:20px;
+  width:52px;
+  height:52px;
+  border-radius:14px;
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(168,110,255,.3);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  z-index:9999;
+  box-shadow:0 0 22px rgba(168,110,255,.4);
+  transition:.35s ease;
+}
+.floating-hamburger:hover{
+  transform:scale(1.08);
+}
+
+.floating-hamburger span{
+  width:24px;
+  height:2px;
+  background:linear-gradient(90deg,var(--neon-purple),var(--neon-blue));
+  border-radius:4px;
+  transition:.4s ease;
+}
+
+/* animasi X */
+.floating-hamburger.active span:nth-child(1){
+  transform:rotate(45deg) translate(5px,5px);
+}
+.floating-hamburger.active span:nth-child(2){
+  opacity:0;
+}
+.floating-hamburger.active span:nth-child(3){
+  transform:rotate(-45deg) translate(5px,-5px);
+}
+
+/* ===== MENU PANEL ===== */
+.floating-menu{
+  position:fixed;
+  top:90px;
+  right:20px;
+  width:250px;
+  padding:14px;
+  border-radius:16px;
+  background:rgba(10,0,20,.95);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(168,110,255,.25);
+  box-shadow:0 0 30px rgba(168,110,255,.35);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+
+  opacity:0;
+  transform:translateY(-20px) scale(.95);
+  pointer-events:none;
+  transition:.45s cubic-bezier(.23,1,.32,1);
+  z-index:9998;
+}
+
+.floating-menu.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  pointer-events:auto;
+}
+
+.floating-menu a{
+  text-decoration:none;
+  padding:12px;
+  border-radius:10px;
+  color:var(--text);
+  font-weight:600;
+  transition:.3s;
+}
+
+.floating-menu a:hover{
+  background:rgba(168,110,255,.15);
+  color:var(--neon-blue);
+}
+
+.menu-divider{
+  margin:8px 0 4px;
+  padding:6px 10px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--muted);
+  border-top:1px solid rgba(168,110,255,.25);
+}
+
+</style>
+</head>
+
+
+
+<body>
+
+<!-- FLOATING HAMBURGER MENU -->
+<div class="floating-hamburger" id="hamburgerBtn" aria-label="Menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<nav class="floating-menu" id="floatingMenu">
+  <!-- MENU SECTION (SCROLL) -->
+  <a href="#home">🏠 Home</a>
+  <a href="#tentang">🏫 Tentang Sekolah</a>
+  <a href="#kegiatan">🎯 Kegiatan</a>
+  <a href="#prestasi">🏆 Prestasi</a>
+  <a href="#informasi">ℹ️ Informasi Sekolah</a>
+
+  <!-- PEMBATAS -->
+  <div class="menu-divider">📄 Halaman Lain</div>
+
+  <!-- PINDAH HALAMAN -->
+  <a href="prestasi.html" class="page-link">📊 Data Prestasi Lengkap</a>
+  <a href="gallery.html" class="page-link">🖼️ Galeri Sekolah</a>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="section-inner hero">
+    <img src="logo.png" alt="Logo Sekolah">
+    <h1>SMP NEGERI 1 PORONG</h1>
+    <p>Mencetak Generasi Bangsa yang Bertaqwa, Berprestasi, Terampil dan
+    Berbudaya Lingkungan</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="tentang">
+  <div class="section-inner">
+    <h2 class="section-title">Tentang Sekolah</h2>
+<p style="max-width:750px;margin:auto;color:var(--muted);margin-bottom:16px;">
+      SMP Negeri 1 Porong, berlokasi di Jalan Bhayangkari No. 368, Porong, Sidoarjo, Jawa Timur, didirikan pada tahun 1976 dan mulai beroperasi penuh sejak 1 Juli 1977. Sekolah ini berdiri di atas lahan seluas 9.365 m² dan telah berkembang menjadi institusi pendidikan berstandar nasional. Fasilitas yang tersedia meliputi 27 ruang kelas, laboratorium komputer dan IPA, ruang kesenian, perpustakaan digital dan konvensional, serta lapangan olahraga seperti basket dan sepak bola. Dengan dukungan staf pendidik dan tenaga kependidikan sebanyak 56 orang, SMPN 1 Porong terus berkomitmen mencetak lulusan yang unggul dalam prestasi, beriman dan bertakwa, terampil, serta berwawasan lingkungan. ​
+    </p>
+   
+  </div>
+</section>
+
+<!-- JURUSAN -->
+<section id="kegiatan">
+  <div class="section-inner">
+    <h2 class="section-title">kegiatan</h2>
+    <div class="projects-grid">
+      <div class="project-card" data-img="images2.png" data-title="PROGAM" data-desc="public spiking, video content, design creativ, website personal.">
+        <div class="project-media"><img src="images3.png" alt="RPL"></div>
+        <div class="project-info">
+          <h3>Digital studentpreneur</h3>
+          <p>Ekstrakulikuler robotic</p>
+        </div>
+      </div>
+
+      <div class="project-card" data-img="hari_pahlawan_nasional.png"
+      data-title="UPACARA HARI PAHLAWAN" data-desc="upacara hari pahlawan
+      dikhususkan untuk mengingat dan mengenang kembali para pahlawan yang telah
+      gugur">
+        <div class="project-media"><img src="hari_pahlawan_nasional.png" alt="Multimedia"></div>
+        <div class="project-info">
+          <h3>HARI PAHLAWAN NASIONAL</h3>
+          <p>Memperingati hari pahlawan pada tanggal 17/11/2025</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESTASI & KEGIATAN -->
+<section id="prestasi">
+  <div class="section-inner">
+    <h2 class="section-title">Prestasi</h2>
+    <div class="projects-grid">
+      <div class="project-card" data-img="inovasi.png" data-title="kompetisi
+      inovasi" data-desc="peserta dalam ajang KISI (Kompetisi Inovasi Sidoarjo)
+      kategori
+          Sosial Ekonomi dan Budaya yang diselenggarakan oleh Bappeda Sidoarjo.">
+        <div class="project-media"><img src="inovasi.png" alt="Prestasi Akademik"></div>
+        <div class="project-info">
+          <h3>Guru SMPN 1 Porong Meraih Top 10 dalam Kompetisi Inovasi Sidoarjo
+          Tahun 2025</h3>
+          <p>bu Anggi 
+        atau
+        guru smpn1prg telah berhasil meraih top 10 dan mengalahkan total 216
+        peserta dalam ajang KISI (Kompetisi Inovasi Sidoarjo) </p>
+        </div>
+      </div>
+
+      <div class="project-card" data-img="karateputra.png" data-title="prestasi" data-desc="Selamat dan Sukses kepada ananda Titianruci Muhammad W kelas VIII-B yang berhasil meraih juara 3 O2SN Karate Putra Kelas KATA tingkat Provinsi Jawa Timur.">
+        <div class="project-media"><img src="karateputra.png" alt="juara 3 O2SN"></div>
+        <div class="project-info">
+          <h3>KARATE PUTRA</h3>
+          <p>JUARA 3 O2SN Karate Putra Tingkat Provinsi Jawa Timur.</p>
+        </div>
+        
+        </div>
+
+      <div class="project-card" data-img="KAPOLRI_Cup _6.png" data-title="prestasi" data-desc="Selamat dan Sukses kepada ananda Widyawati Prabaningrum mendapat Juara 2 Kyoguri Cadet Putri! dalam ajang Pekan Olahraga Nasional “KAPOLRI Cup 6”">
+        <div class="project-media"><img src="KAPOLRI_Cup _6.png" alt="juara 2
+        kyoguri"></div>
+        <div class="project-info">
+          <h3>Juara 2 Kyoguri Cadet Putri</h3>
+          <p>Juara 2 Kyoguri Cadet Putri! dalam ajang Pekan Olahraga Nasional
+          “KAPOLRI Cup 6”.</p>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="prestasi-more">
+  <button id="prestasiBtn" class="prestasi-btn">
+    Lihat Prestasi Lainnya
+  </button>
+</div>
+    
+  </div>
+  
+  
+  
+</section>
+
+<!-- CONTACT -->
+<section id="informasi">
+  <div class="section-inner contact">
+    <h2 class="section-title">informasi Sekolah</h2>
+    <p><strong>Kepala Sekolah:</strong> Al Hadi, S.Pd.I. M.Pd.I</p>
+      <p><strong>Tahun Berdiri:</strong> didirikan pada tahun 1976</p>
+      <p><strong>Alamat:</strong>Jl. Bhayangkari 461 Porong- Sidoarjo – Jawa
+      Timur 61274</p>
+      <p> <strong>Email:</strong>
+      smpnegeri1porong
+      katu@dispendiksidoarjo.net</p>
+      <p><strong>Telepon:</strong>(0343) 851246</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 SMP Negeri 1 Porong
+</footer>
+
+<!-- ================= POPUP SCRIPT ================= -->
+<div id="projectPopup" class="popup" aria-hidden="true">
+  <div class="popup-content" role="dialog" aria-modal="true">
+    <span class="close-btn" aria-label="close">&times;</span>
+    <img id="popupImage" src="" alt="">
+    <h3 id="popupTitle"></h3>
+    <p id="popupDesc"></p>
+  </div>
+</div>
+
+<script>
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    } else {
+      entry.target.classList.remove('show');
+    }
+  });
+},{threshold:0.25, rootMargin:"-10% 0px -10% 0px"});
+document.querySelectorAll('.section-inner').forEach(el=>observer.observe(el));
+
+document.addEventListener("DOMContentLoaded", ()=>{
+  const cards = document.querySelectorAll(".project-card");
+  const popup = document.getElementById("projectPopup");
+  const popupImg = document.getElementById("popupImage");
+  const popupTitle = document.getElementById("popupTitle");
+  const popupDesc = document.getElementById("popupDesc");
+  const closeBtn = popup.querySelector(".close-btn");
+
+  function openPopup(img,title,desc){
+    popupImg.src = img;
+    popupTitle.textContent = title;
+    popupDesc.textContent = desc;
+    popup.classList.add("show");
+  }
+  function closePopup(){
+    popup.classList.remove("show");
+    setTimeout(()=> popup.style.display="none", 200);
+  }
+
+  cards.forEach(card=>{
+    card.addEventListener("click",()=>{
+      popup.style.display="flex";
+      setTimeout(()=>openPopup(
+        card.getAttribute("data-img"),
+        card.getAttribute("data-title"),
+        card.getAttribute("data-desc")
+      ),10);
+    });
+  });
+
+  closeBtn.addEventListener("click", closePopup);
+  window.addEventListener("click",(e)=>{ if(e.target===popup) closePopup(); });
+  window.addEventListener("keydown",(e)=>{ if(e.key==="Escape") closePopup(); });
+});
+</script>
+
+<script>
+document.getElementById("prestasiBtn").addEventListener("click", ()=>{
+  document.body.style.opacity = 0;
+  setTimeout(()=>{
+    window.location.href = "prestasi.html";
+  }, 500);
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", ()=>{
+  document.body.classList.add("fade-in");
+});
+</script>
+
+<script>
+const prestasiBtn = document.getElementById("prestasiBtn");
+
+if(prestasiBtn){
+  prestasiBtn.addEventListener("click", (e)=>{
+    e.preventDefault();
+
+    document.body.classList.remove("fade-in");
+    document.body.classList.add("fade-out");
+
+    setTimeout(()=>{
+      window.location.href = "prestasi.html"; // ganti tujuan
+    }, 600);
+  });
+}
+</script>
+
+<script>
+const hamburger = document.getElementById("hamburgerBtn");
+const menu = document.getElementById("floatingMenu");
+
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active");
+  menu.classList.toggle("show");
+});
+
+menu.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click", e=>{
+    e.preventDefault();
+
+    const target = document.querySelector(link.getAttribute("href"));
+    if(target){
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
+    hamburger.classList.remove("active");
+    menu.classList.remove("show");
+  });
+});
+
+document.addEventListener("click",(e)=>{
+  if(!menu.contains(e.target) && !hamburger.contains(e.target)){
+    hamburger.classList.remove("active");
+    menu.classList.remove("show");
+  }
+});
+</script>
+
+<script>
+document.querySelectorAll(".page-link").forEach(link=>{
+  link.addEventListener("click", e=>{
+    e.preventDefault();
+    const target = link.getAttribute("href");
+
+    document.body.classList.remove("fade-in");
+    document.body.classList.add("fade-out");
+
+    setTimeout(()=>{
+      window.location.href = target;
+    }, 600);
+  });
+});
+</script>
+
+</body>
+</html>

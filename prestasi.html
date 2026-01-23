@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestasi SMPN 1 Porong</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#050011;
+  --neon-purple:#a86eff;
+  --neon-blue:#45d1ff;
+  --text:#eae6ff;
+  --muted:rgba(234,230,255,.7);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Poppins,sans-serif;
+  background:radial-gradient(circle at top left,#090014,#050011,#0b0020);
+  color:var(--text);
+  padding:60px 20px;
+  opacity:0;
+  transition:.6s ease;
+}
+body.show{opacity:1}
+
+h1{
+  text-align:center;
+  color:var(--neon-purple);
+  margin-bottom:36px;
+  text-shadow:0 0 14px rgba(168,110,255,.7);
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(168,110,255,.2);
+  border-radius:14px;
+  overflow:hidden;
+  cursor:pointer;
+  opacity:0;
+  transform:translateY(40px);
+  transition:.8s ease;
+}
+.card.show{opacity:1;transform:translateY(0)}
+.card:hover{
+  transform:translateY(-8px) scale(1.03);
+  box-shadow:0 0 26px rgba(168,110,255,.4);
+}
+
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  background:#12001f;
+}
+
+.card .content{padding:14px}
+.card h3{
+  font-size:16px;
+  color:var(--neon-blue);
+}
+.card p{
+  font-size:13px;
+  color:var(--muted);
+}
+.card span{
+  display:block;
+  margin-top:6px;
+  font-size:12px;
+  color:var(--neon-purple);
+  font-weight:600;
+}
+
+/* BACK */
+.back-wrapper{
+  display:flex;
+  justify-content:center;
+  margin-top:50px;
+}
+.back-btn{
+  padding:12px 28px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(90deg,var(--neon-purple),var(--neon-blue));
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Prestasi SMPN 1 Porong</h1>
+
+<div class="grid">
+
+<!-- ⬆️ PALING ATAS (SESUAI PERMINTAANMU) -->
+<div class="card">
+  <img src="assets/prestasi/p1.jpg">
+  <div class="content">
+    <h3>Juara 3 O2SN Karate Putra</h3>
+    <p>Siswa SMPN 1 Porong meraih Juara 3 O2SN Karate Putra Tingkat Provinsi Jawa Timur.</p>
+    <span>O2SN • Karate • Provinsi Jawa Timur</span>
+  </div>
+</div>
+
+<!-- ⬇️ BERURUT KE BAWAH -->
+<div class="card">
+  <img src="assets/prestasi/p2.jpg">
+  <div class="content">
+    <h3>Juara 2 Kumite & Juara 3 Kata Karate</h3>
+    <p>Titianruci Muhammad Wa’ala meraih prestasi pada kejuaraan karate tingkat internasional.</p>
+    <span>Karate Internasional</span>
+  </div>
+</div>
+
+<div class="card">
+  <img src="assets/prestasi/p3.jpg">
+  <div class="content">
+    <h3>Juara 1 Taekwondo Kejuaraan Provinsi</h3>
+    <p>Zarfal Akhmal Dafian menorehkan prestasi taekwondo tingkat provinsi.</p>
+    <span>Taekwondo • Provinsi</span>
+  </div>
+</div>
+
+<div class="card">
+  <img src="assets/prestasi/p4.jpg">
+  <div class="content">
+    <h3>Juara 1 Renang Gaya Dada 50 Meter</h3>
+    <p>Cassano Devan Rafani juara renang dalam ajang Sidoarjo Aquatic Challenge.</p>
+    <span>Renang</span>
+  </div>
+</div>
+
+<div class="card">
+  <img src="assets/prestasi/p5.jpg">
+  <div class="content">
+    <h3>ScoutFest 6 Jawa Timur</h3>
+    <p>Tim Pramuka SMPN 1 Porong meraih total 8 piala kejuaraan.</p>
+    <span>Pramuka • Jawa Timur</span>
+  </div>
+</div>
+
+<div class="card">
+  <img src="assets/prestasi/p6.jpg">
+  <div class="content">
+    <h3>Penampil Terbaik Festival Gamelan</h3>
+    <p>Tim Karawitan Laras Sawunggaling tampil sebagai penampil terbaik.</p>
+    <span>Seni Musik Tradisional</span>
+  </div>
+</div>
+
+<div class="card">
+  <img src="assets/prestasi/p7.jpg">
+  <div class="content">
+    <h3>Juara 1 OSN IPS</h3>
+    <p>Aidina Regina Pratita meraih Juara 1 OSN IPS tingkat kabupaten.</p>
+    <span>OSN IPS</span>
+  </div>
+</div>
+
+<div class="card">
+  <img src="assets/prestasi/p8.jpg">
+  <div class="content">
+    <h3>Juara 3 OSN IPS</h3>
+    <p>Oktavia Indah Nuraini meraih Juara 3 OSN IPS tingkat kabupaten.</p>
+    <span>OSN IPS</span>
+  </div>
+</div>
+
+<div class="card">
+  <img src="assets/prestasi/p9.jpg">
+  <div class="content">
+    <h3>Juara LKBB Tingkat Jawa Timur</h3>
+    <p>Tim Paskibraka SMPN 1 Porong menorehkan prestasi LKBB.</p>
+    <span>LKBB</span>
+  </div>
+</div>
+
+</div>
+
+<div class="back-wrapper">
+  <button class="back-btn" onclick="location.href='index1.html'">← Kembali ke Beranda</button>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  document.body.classList.add("show");
+  const cards=document.querySelectorAll(".card");
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting)e.target.classList.add("show");
+    });
+  },{threshold:.2});
+  cards.forEach(c=>obs.observe(c));
+});
+</script>
+
+</body>
+</html>
